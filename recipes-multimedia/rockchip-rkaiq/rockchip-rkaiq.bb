@@ -90,6 +90,11 @@ INITSCRIPT_PACKAGES = "${PN}-server"
 INITSCRIPT_NAME:${PN}-server = "rkaiq_daemons.sh"
 INITSCRIPT_PARAMS:${PN}-server = "start 70 5 4 3 2 . stop 30 0 1 6 ."
 
+# Vendor prebuilts (librknnrt.so, libRkAIISP.so, libsmartIr.so) ship already
+# stripped and are not linked with the distro LDFLAGS (librknnrt.so keeps only
+# a sysv HASH), so there is no debug info to split and no GNU_HASH to check.
+INSANE_SKIP:${PN} = "already-stripped ldflags"
+
 FILES:${PN}-dev = "${includedir}"
 FILES:${PN}-server = " \
 	${bindir}/rkaiq_3A_server \
