@@ -141,6 +141,23 @@ SRCREV:u-boot-rockchip = "${AUTOREV}"
 SRCREV_rkbin:u-boot-rockchip = "${AUTOREV}"
 ```
 
+## Proprietary codecs
+
+The Chromium recipe from meta-browser supports a `proprietary-codecs`
+PACKAGECONFIG option (ffmpeg_branding="Chrome", H.264/AAC). It is
+disabled by default, so Chromium builds the open-codec flavor
+(VP8/VP9/Opus/AV1; V4L2 H.264 hw decode still works, but there is no
+H.264/AAC demux/parse support so most MP4/HLS streams will not play).
+
+To enable the proprietary codecs, e.g. in your distro or local.conf:
+
+    PACKAGECONFIG:append:pn-chromium-ozone-wayland = " proprietary-codecs"
+    PACKAGECONFIG:append:pn-chromium-x11 = " proprietary-codecs"
+
+Note: H.264/AAC are patent-encumbered; products shipped with the
+proprietary codecs enabled require the corresponding patent licenses
+(e.g. Via LA) obtained by the product vendor.
+
 ## Maintainers
 
 * Jeffy Chen `<jeffy.chen@rock-chips.com>`
